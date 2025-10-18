@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Snake Game for CSEG Lab 3</title>
+        <link rel="stylesheet" href="styles/main.css" />
+        <style>
+            .controls-info {
+                color: var(--primary-color);
+                font-size: 1.2rem;
+                margin-bottom: 20px;
+                opacity: 0.8;
+                text-shadow: 0 0 5px var(--primary-color);
+            }
+        </style>
+    </head>
+    <body>
+        <div id="game-container">
+            <header>
+                <h1>Snake AI Game By Kier Christian Reyes</h1>
+                <div id="debug-info">
+                    <span id="position">Position: (0, 0)</span>
+                    <span id="direction">Direction: RIGHT</span>
+                    <span id="score">Score: 0</span>
+                    <span id="mode">Mode: MANUAL</span>
+                    <span id="grid-size">Grid: 20x20</span>
+                    <span id="frame-rate">FPS: 0</span>
+                </div>
+            </header>
+
+            <div id="difficulty-selection">
+                <h2>Select Difficulty</h2>
+                <p class="controls-info">
+                    Controls: Use WASD or Arrow Keys to move
+                </p>
+                <div class="button-group">
+                    <button class="difficulty-btn" data-difficulty="easy">
+                        Easy (20x20) - Simple play area
+                    </button>
+                    <button class="difficulty-btn" data-difficulty="medium">
+                        Medium (60x60) - Moderate challenge
+                    </button>
+                    <button class="difficulty-btn" data-difficulty="hard">
+                        Hard (120x120) - Fast reactions needed
+                    </button>
+                    <button class="difficulty-btn" data-difficulty="extreme">
+                        Extreme (220x220) - AI pathfinding test
+                    </button>
+                </div>
+            </div>
+
+            <div id="game-area" class="hidden">
+                <canvas id="game-canvas"></canvas>
+                <div id="game-controls">
+                    <div class="zoom-controls">
+                        <button id="zoom-out-btn">-</button>
+                        <span id="zoom-level">100%</span>
+                        <button id="zoom-in-btn">+</button>
+                    </div>
+                    <select id="ai-algorithm-select">
+                        <option value="greedy">Greedy Search</option>
+                        <option value="astar">A* Search</option>
+                        <option value="astarforward">A* + Forward Check</option>
+                    </select>
+                    <button id="ai-toggle-btn">Enable AI</button>
+                    <button id="pause-btn">Pause</button>
+                    <button id="restart-btn">Restart</button>
+                    <button id="back-btn">Back to Menu</button>
+                </div>
+            </div>
+
+            <div id="game-over" class="hidden">
+                <h2>Game Over!</h2>
+                <p id="final-score">Score: 0</p>
+                <button id="play-again-btn">Play Again</button>
+                <button id="menu-btn">Back to Menu</button>
+            </div>
+        </div>
+
+        <script src="scripts/GameConfig.js"></script>
+        <script src="scripts/Vector2D.js"></script>
+        <script src="scripts/GameState.js"></script>
+        <script src="scripts/InputHandler.js"></script>
+        <script src="scripts/Snake.js"></script>
+        <script src="scripts/Food.js"></script>
+        <script src="scripts/GridRenderer.js"></script>
+        <script src="scripts/AIController.js"></script>
+        <script src="scripts/Game.js"></script>
+        <script src="scripts/main.js"></script>
+    </body>
+</html>

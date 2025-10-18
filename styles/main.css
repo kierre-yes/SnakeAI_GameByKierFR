@@ -1,0 +1,312 @@
+:root {
+    --primary-color: #00ff00;
+    --secondary-color: #004400;
+    --background-color: #001100;
+    --text-color: #ffffff;
+    --border-color: #333333;
+    --button-hover: #00cc00;
+    --header-height: 120px;
+    --debug-font-size: 1.2rem;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Courier New", monospace;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    min-height: 100vh;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    flex-direction: column;
+    padding: 20px;
+    overflow-x: auto;
+    overflow-y: auto;
+}
+
+#game-container {
+    text-align: center;
+    min-width: min-content;
+    max-height: 95vh;
+    overflow: auto;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+header {
+    padding: 20px;
+    background-color: var(--secondary-color);
+    border-bottom: 2px solid var(--border-color);
+}
+
+header h1 {
+    color: var(--primary-color);
+    font-size: 3rem;
+    margin-bottom: 15px;
+    text-shadow: 0 0 10px var(--primary-color);
+    letter-spacing: 1px;
+}
+
+#debug-info {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    font-size: var(--debug-font-size);
+    color: #cccccc;
+    padding: 10px;
+    flex-wrap: wrap;
+}
+
+#difficulty-selection {
+    padding: 40px;
+    background-color: var(--secondary-color);
+}
+
+#difficulty-selection h2 {
+    color: var(--primary-color);
+    margin-bottom: 40px;
+    font-size: 2.2rem;
+    text-shadow: 0 0 8px var(--primary-color);
+}
+
+.button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+}
+
+.difficulty-btn,
+button {
+    background-color: var(--background-color);
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+    padding: 15px 30px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: inherit;
+    min-width: 200px;
+}
+
+.difficulty-btn:hover,
+button:hover {
+    background-color: var(--primary-color);
+    color: var(--background-color);
+    box-shadow: 0 0 15px var(--primary-color);
+}
+
+#game-area {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    overflow: auto;
+    max-width: 95vw;
+    max-height: 80vh;
+    position: relative;
+    transition: transform 0.3s ease;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.controls-message {
+    color: var(--primary-color);
+    font-size: 1.2rem;
+    text-align: center;
+    margin: 10px 0;
+    padding: 10px;
+    background-color: rgba(0, 0, 0, 0.5);
+    border-radius: 5px;
+    text-shadow: 0 0 5px var(--primary-color);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 0.7;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0.7;
+    }
+}
+
+#game-canvas {
+    background-color: var(--background-color);
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
+    max-width: none;
+    max-height: none;
+    margin: 20px;
+}
+
+.zoom-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-right: 20px;
+}
+
+.zoom-controls button {
+    min-width: 40px !important;
+    height: 40px !important;
+    padding: 0 !important;
+    font-size: 1.5rem !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#zoom-level {
+    color: var(--primary-color);
+    font-size: 1rem;
+    min-width: 60px;
+    text-align: center;
+}
+
+#game-controls {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+}
+
+#ai-algorithm-select {
+    background-color: var(--background-color);
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+    padding: 15px 25px;
+    font-family: inherit;
+    font-size: 1.2rem;
+    margin-right: 15px;
+    min-width: 200px;
+    height: 54px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+
+#ai-algorithm-select:hover,
+#ai-algorithm-select:focus {
+    outline: none;
+    background-color: var(--primary-color);
+    color: var(--background-color);
+    box-shadow: 0 0 15px var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+#ai-algorithm-select option {
+    background-color: var(--background-color);
+    color: var(--primary-color);
+    padding: 15px;
+    font-size: 1.2rem;
+    height: 54px;
+    line-height: 54px;
+}
+
+#game-controls button {
+    min-width: 200px;
+    padding: 15px 25px;
+    font-size: 1.2rem;
+    height: 54px;
+}
+
+#game-over {
+    padding: 40px;
+    background-color: var(--secondary-color);
+    border: 2px solid var(--primary-color);
+    margin: 20px;
+}
+
+#game-over h2 {
+    color: #ff4444;
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    text-shadow: 0 0 10px #ff4444;
+}
+
+#final-score {
+    font-size: 2rem;
+    color: var(--primary-color);
+    margin-bottom: 40px;
+    text-shadow: 0 0 8px var(--primary-color);
+}
+
+#ai-toggle-btn {
+    background-color: var(--background-color);
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+}
+
+#ai-toggle-btn:hover {
+    background-color: var(--primary-color);
+    color: var(--background-color);
+}
+
+#ai-toggle-btn.ai-enabled {
+    background-color: #ff4444 !important;
+    border-color: #ff4444 !important;
+    color: white !important;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 1.8rem;
+    }
+
+    #debug-info {
+        flex-direction: column;
+        gap: 5px;
+        font-size: 0.8rem;
+    }
+
+    .button-group {
+        gap: 10px;
+    }
+
+    #game-area {
+        transform-origin: center;
+        transform: scale(0.5);
+        margin: 0 auto;
+    }
+
+    .controls-message {
+        transform: scale(2);
+        margin: 20px auto;
+    }
+
+    #game-controls {
+        transform: none;
+        gap: 10px;
+    }
+
+    .difficulty-btn,
+    button {
+        min-width: 150px;
+        padding: 12px 20px;
+        font-size: 1rem;
+    }
+
+    #game-controls button {
+        min-width: 100px;
+        padding: 8px 15px;
+        font-size: 0.9rem;
+    }
+}
